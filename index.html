@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>달빛 연애사주 🌙</title>
+<meta name="description" content="달빛 점술사 달이가 봐주는 연애사주 — 이상형, 짝사랑, 궁합, 연애고민">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    background: radial-gradient(ellipse at 50% 20%, #3b2a6b 0%, #1d1538 55%, #0d0a1f 100%);
+    color: #f4eefc;
+    overflow: hidden;
+  }
+  #stars { position: fixed; inset: 0; pointer-events: none; }
+  .star { position: absolute; width: 2px; height: 2px; background: #fff; border-radius: 50%; animation: twinkle 3s infinite ease-in-out; }
+  @keyframes twinkle { 0%,100% { opacity: .2 } 50% { opacity: 1 } }
+
+  #app { position: relative; height: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; }
+  header { text-align: center; padding: 18px 12px 0; }
+  header h1 { font-size: 22px; letter-spacing: 2px; color: #ffe39a; text-shadow: 0 0 12px rgba(255,227,154,.5); }
+  header p { font-size: 12px; opacity: .6; margin-top: 4px; }
+
+  .stage { flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
+  .moon { position: absolute; top: 70px; right: 24px; width: 70px; height: 70px; border-radius: 50%;
+    box-shadow: -14px 6px 0 0 #ffe39a; transform: rotate(-20deg); opacity: .9; }
+  #char { width: min(62vw, 260px); animation: float 4s ease-in-out infinite; }
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+
+  .dialog {
+    position: relative; margin: 0 12px 16px; padding: 26px 18px 16px;
+    background: rgba(28, 20, 56, .92); border: 2px solid #8f78d6; border-radius: 18px;
+    box-shadow: 0 0 24px rgba(143,120,214,.35); min-height: 170px; cursor: pointer;
+  }
+  .name-tag {
+    position: absolute; top: -15px; left: 18px; background: #8f78d6; color: #fff;
+    padding: 4px 14px; border-radius: 12px; font-weight: 700; font-size: 14px;
+  }
+  #text { font-size: 16px; line-height: 1.65; min-height: 52px; white-space: pre-line; word-break: keep-all; }
+  #hint { position: absolute; right: 16px; bottom: 10px; font-size: 12px; color: #ffe39a; animation: bounce 1s infinite; display: none; }
+  @keyframes bounce { 0%,100% { transform: translateY(0) } 50% { transform: translateY(3px) } }
+
+  #controls { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; cursor: default; }
+  #controls:empty { display: none; }
+  .btn {
+    flex: 1 1 45%; padding: 12px 10px; border: none; border-radius: 999px; font-size: 15px; font-weight: 700;
+    background: linear-gradient(135deg, #b79bff, #8f78d6); color: #fff; cursor: pointer; font-family: inherit;
+    transition: transform .1s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn.sub { background: rgba(255,255,255,.12); font-weight: 500; }
+  .field { flex: 1 1 100%; display: flex; flex-direction: column; gap: 4px; font-size: 13px; opacity: .95; }
+  .field input {
+    padding: 11px 12px; border-radius: 12px; border: 1px solid #8f78d6; background: #120c28;
+    color: #fff; font-size: 15px; font-family: inherit;
+  }
+  .note { flex: 1 1 100%; font-size: 12px; color: #ff9aa2; min-height: 14px; }
+  footer { text-align: center; font-size: 11px; opacity: .45; padding-bottom: 10px; }
+
+  /* 표정 */
+  .face { display: none; }
+  #char.normal .f-normal, #char.happy .f-happy, #char.think .f-think { display: inline; }
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="app">
+  <header>
+    <h1>🌙 달빛 연애사주</h1>
+    <p>달빛 점술사 달이가 봐주는 오늘 밤의 연애운</p>
+  </header>
+  <div class="moon"></div>
+
+  <div class="stage">
+    <svg id="char" class="normal" viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg" aria-label="달빛 점술사 달이">
+      <!-- 뒷머리 -->
+      <path d="M38 105 Q30 40 100 32 Q170 40 162 105 L166 175 Q150 160 140 170 L60 170 Q50 160 34 175 Z" fill="#2b2457"/>
+      <!-- 몸(한복 느낌) -->
+      <path d="M48 230 Q52 178 100 170 Q148 178 152 230 Z" fill="#7a5fd0"/>
+      <path d="M84 172 L100 200 L116 172" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M100 200 L92 222 M100 200 L110 224" stroke="#ff8fb1" stroke-width="5" stroke-linecap="round"/>
+      <!-- 목 -->
+      <rect x="90" y="150" width="20" height="22" rx="8" fill="#ffe1cf"/>
+      <!-- 얼굴 -->
+      <ellipse cx="100" cy="108" rx="56" ry="54" fill="#ffe6d5"/>
+      <!-- 앞머리 -->
+      <path d="M44 100 Q48 50 100 48 Q152 50 156 100 Q140 78 122 74 Q118 88 104 86 Q100 72 92 72 Q80 86 66 80 Q56 86 44 100 Z" fill="#2b2457"/>
+      <!-- 달 머리핀 -->
+      <circle cx="140" cy="64" r="11" fill="#ffe39a"/>
+      <circle cx="145" cy="60" r="10" fill="#2b2457"/>
+      <circle cx="132" cy="74" r="2.4" fill="#fff"/>
+      <!-- 볼터치 -->
+      <ellipse cx="68" cy="126" rx="10" ry="6" fill="#ffb3c4" opacity=".7"/>
+      <ellipse cx="132" cy="126" rx="10" ry="6" fill="#ffb3c4" opacity=".7"/>
+
+      <!-- 기본 표정 -->
+      <g class="face f-normal">
+        <ellipse cx="78" cy="108" rx="8" ry="11" fill="#3a2a6e"/>
+        <ellipse cx="122" cy="108" rx="8" ry="11" fill="#3a2a6e"/>
+        <circle cx="81" cy="103" r="3" fill="#fff"/><circle cx="125" cy="103" r="3" fill="#fff"/>
+        <path d="M92 134 Q100 140 108 134" fill="none" stroke="#c0566f" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <!-- 웃는 표정 -->
+      <g class="face f-happy">
+        <path d="M68 110 Q78 98 88 110" fill="none" stroke="#3a2a6e" stroke-width="4" stroke-linecap="round"/>
+        <path d="M112 110 Q122 98 132 110" fill="none" stroke="#3a2a6e" stroke-width="4" stroke-linecap="round"/>
+        <path d="M89 131 Q100 146 111 131 Z" fill="#c0566f"/>
+      </g>
+      <!-- 생각하는 표정 -->
+      <g class="face f-think">
+        <ellipse cx="80" cy="104" rx="7" ry="9" fill="#3a2a6e"/>
+        <ellipse cx="124" cy="104" rx="7" ry="9" fill="#3a2a6e"/>
+        <circle cx="82" cy="99" r="2.5" fill="#fff"/><circle cx="126" cy="99" r="2.5" fill="#fff"/>
+        <circle cx="104" cy="136" r="4" fill="#c0566f"/>
+        <text x="150" y="40" font-size="22">✨</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="dialog" id="dialog">
+    <div class="name-tag">달이</div>
+    <div id="text"></div>
+    <div id="controls"></div>
+    <div id="hint">▼ 터치</div>
+  </div>
+  <footer>재미로 보는 간이 사주예요 · 년주·일주 기준 · mini-ai-team</footer>
+</div>
+
+<script>
+// ===== 별 배경 =====
+(function () {
+  const box = document.getElementById('stars');
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    s.style.animationDelay = (Math.random() * 3) + 's';
+    const size = Math.random() < .2 ? 3 : 2;
+    s.style.width = s.style.height = size + 'px';
+    box.appendChild(s);
+  }
+})();
+
+// ===== 간이 사주 계산 =====
+const STEMS = ['갑','을','병','정','무','기','경','신','임','계'];
+const STEMS_H = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+const BRANCHES = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+const BRANCHES_H = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+const ANIMALS = ['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+const STEM_ELEM = ['목','목','화','화','토','토','금','금','수','수'];
+
+function mod(n, m) { return ((n % m) + m) % m; }
+
+function getSaju(dateStr) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  // 일주: 1900-01-01 = 갑술(甲戌)일, 60갑자 순번 10
+  const days = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1900, 0, 1)) / 86400000);
+  const dayIdx = mod(10 + days, 60);
+  // 년주: 입춘(약 2월 4일) 전이면 전년도
+  const sajuYear = (m < 2 || (m === 2 && d < 4)) ? y - 1 : y;
+  const yearIdx = mod(sajuYear - 4, 60);
+  const ds = dayIdx % 10, db = dayIdx % 12;
+  const ys = yearIdx % 10, yb = yearIdx % 12;
+  return {
+    day: STEMS[ds] + BRANCHES[db], dayH: STEMS_H[ds] + BRANCHES_H[db],
+    year: STEMS[ys] + BRANCHES[yb], yearH: STEMS_H[ys] + BRANCHES_H[yb],
+    animal: ANIMALS[yb], elem: STEM_ELEM[ds]
+  };
+}
+
+// ===== 오행 데이터 =====
+const ELEM = {
+  목: { name: '나무(木)', trait: '곧고 다정한 성장형', color: '초록', item: '작은 화분이나 식물 키링' },
+  화: { name: '불(火)', trait: '밝고 열정적인 분위기 메이커', color: '레드·코랄', item: '향초' },
+  토: { name: '흙(土)', trait: '든든하고 한결같은 버팀목', color: '베이지·브라운', item: '도자기 머그컵' },
+  금: { name: '쇠(金)', trait: '깔끔하고 의리 있는 원칙주의자', color: '화이트·실버', item: '실버 반지' },
+  수: { name: '물(水)', trait: '감성 깊고 눈치 빠른 지혜형', color: '네이비·블랙', item: '은은한 향수' }
+};
+const GEN = { 목: '화', 화: '토', 토: '금', 금: '수', 수: '목' }; // 상생
+
+const READ = {
+  ideal: {
+    목: ['너는 나무 기운이라, 너를 쑥쑥 키워줄 따뜻한 사람에게 끌려.', '말 한마디도 다정하게 해주는, 물 같은 사람이 이상형이야.', '화려한 사람보다 꾸준히 연락하는 사람이 결국 네 마음을 얻어.'],
+    화: ['불 기운인 너는 같이 있으면 웃음이 끊이지 않는 사람을 좋아해.', '근데 진짜 잘 맞는 건 네 열정을 차분히 받아주는 흙 같은 사람이야.', '리액션 좋은 사람한테 약하지? 다 보여 😏'],
+    토: ['흙 기운인 너는 믿음직한 사람이 최고야.', '약속 잘 지키고 밥 잘 챙기는 사람… 그게 너의 이상형.', '너를 환하게 비춰줄 불 같은 사람을 만나면 연애가 확 피어나.'],
+    금: ['쇠 기운인 너는 기준이 분명해. 애매한 사람은 딱 질색이지.', '센스 있고 깔끔하면서, 너를 부드럽게 녹여줄 사람이 잘 맞아.', '의외로 털털한 흙 같은 사람이 네 마음을 열 거야.'],
+    수: ['물 기운인 너는 대화가 통하는 사람에게 빠져.', '새벽까지 이야기해도 지루하지 않은 사람, 그게 너의 이상형.', '든든한 쇠 같은 사람이 옆에 있으면 너의 감성이 더 깊어져.']
+  },
+  crush: {
+    목: ['조급해하지 마. 나무는 천천히 자라도 결국 하늘에 닿아.', '가벼운 안부부터 꾸준히! 이번 달은 먼저 말 거는 쪽이 이겨.', '상대가 좋아하는 걸 하나 기억해뒀다가 챙겨줘. 그게 너의 무기야.'],
+    화: ['너의 불꽃, 상대도 이미 살짝 느끼고 있어.', '다만 너무 뜨거우면 상대가 놀랄 수 있어. 한 템포만 천천히!', '같이 웃을 수 있는 자리를 만들면 승산이 커.'],
+    토: ['너는 티를 잘 안 내서 상대가 모를 수도 있어.', '이번엔 작은 표현 하나만 해봐. 간식 하나, 메시지 하나.', '한결같은 너의 마음은 시간이 갈수록 더 크게 보여.'],
+    금: ['자존심 때문에 먼저 못 다가가고 있지?', '딱 한 번만 용기 내봐. 쇠는 두드려야 소리가 나거든.', '솔직한 한마디가 계산된 열 마디보다 강해.'],
+    수: ['생각이 너무 많아서 타이밍을 놓치고 있어.', '상대의 작은 신호, 넌 이미 다 읽고 있잖아. 믿어도 돼.', '메시지보다 직접 만날 때 운이 훨씬 좋아.']
+  },
+  worry: {
+    목: ['요즘 마음이 이리저리 흔들리지? 뿌리부터 단단히 하자.', '상대보다 너 자신을 먼저 챙길 때 관계도 건강해져.', '고민은 하루만 하고, 내일은 산책하면서 머리를 비워봐.'],
+    화: ['감정이 확 올라왔다가 확 식는 패턴, 너도 알고 있지?', '화났을 땐 답장을 30분만 미뤄봐. 그게 관계를 지켜줘.', '너의 진심은 따뜻해. 표현만 조금 부드럽게!'],
+    토: ['참는 게 익숙해서 속에 쌓아두고 있지?', '서운한 건 작을 때 말하는 게 서로를 위한 거야.', '네가 편해야 오래가. 너무 다 맞춰주지 마.'],
+    금: ['옳고 그름을 따지다 보면 마음이 멀어질 수 있어.', '이번엔 이기는 것보다 이해하는 쪽을 골라봐.', '칭찬 한마디가 생각보다 큰 변화를 만들어.'],
+    수: ['혼자 상상하면서 걱정을 키우고 있진 않아?', '직접 물어보면 생각보다 간단한 답일 때가 많아.', '감정을 글로 적어보면 답이 보일 거야.']
+  }
+};
+
+function compat(a, b) {
+  if (a === b) return { score: 82, lines: ['둘 다 같은 기운이라 말 안 해도 통하는 닮은꼴 커플이야.', '다만 고집도 닮아서, 부딪히면 둘 다 안 물러설 수 있어.', '번갈아 가며 한 발씩 양보하면 오래가는 궁합!'] };
+  if (GEN[a] === b) return { score: 92, lines: [`${ELEM[a].name}이 ${ELEM[b].name}을 살려주는 상생 관계야.`, '네가 상대를 키워주고 응원해주는 그림이야.', '받기만 하지 않게, 상대에게 고맙다는 말 꼭 듣기!'] };
+  if (GEN[b] === a) return { score: 95, lines: [`${ELEM[b].name}이 ${ELEM[a].name}을 살려주는 상생 관계야.`, '상대가 너를 든든하게 받쳐주는 귀한 인연이야.', '받은 만큼 표현해주면 더할 나위 없는 궁합!'] };
+  return { score: 68, lines: [`${ELEM[a].name}과 ${ELEM[b].name}은 서로 자극을 주는 관계야.`, '처음엔 강하게 끌리지만, 생각 차이로 부딪히기도 해.', '다름을 재미로 받아들이면 오히려 지루할 틈 없는 커플이 돼!'] };
+}
+
+// ===== 대화 엔진 =====
+const $text = document.getElementById('text');
+const $controls = document.getElementById('controls');
+const $hint = document.getElementById('hint');
+const $char = document.getElementById('char');
+let queue = [], typing = false, full = '', timer = null, onDone = null;
+let user = {}, lastResult = '';
+
+function setFace(f) { $char.setAttribute('class', f || 'normal'); }
+
+function say(lines, done) {
+  $controls.innerHTML = '';
+  queue = lines.slice();
+  onDone = done || null;
+  next();
+}
+function next() {
+  $hint.style.display = 'none';
+  if (!queue.length) { const cb = onDone; onDone = null; if (cb) cb(); return; }
+  const l = queue.shift();
+  if (typeof l === 'object') { setFace(l.face); type(l.t); } else type(l);
+}
+function type(t) {
+  typing = true; full = t; let i = 0; $text.textContent = '';
+  clearInterval(timer);
+  timer = setInterval(() => {
+    i++; $text.textContent = full.slice(0, i);
+    if (i >= full.length) finishType();
+  }, 30);
+}
+function finishType() {
+  clearInterval(timer); typing = false; $text.textContent = full;
+  if (queue.length) $hint.style.display = 'block'; else next();
+}
+document.getElementById('dialog').addEventListener('click', (e) => {
+  if ($controls.contains(e.target)) return;
+  if (typing) finishType(); else if (queue.length) next();
+});
+
+function button(label, fn, cls) {
+  const b = document.createElement('button');
+  b.className = 'btn' + (cls ? ' ' + cls : '');
+  b.textContent = label; b.onclick = fn;
+  $controls.appendChild(b);
+  return b;
+}
+function field(label, type, id, ph) {
+  const w = document.createElement('label');
+  w.className = 'field';
+  w.innerHTML = `<span>${label}</span><input type="${type}" id="${id}" placeholder="${ph || ''}">`;
+  $controls.appendChild(w);
+}
+function note() { const n = document.createElement('div'); n.className = 'note'; n.id = 'note'; $controls.appendChild(n); return n; }
+function validDate(v) { if (!v) return false; const y = +v.split('-')[0]; return y >= 1920 && y <= 2025; }
+
+// ===== 장면 =====
+function start() {
+  user = {};
+  say([
+    { face: 'happy', t: '안녕! 나는 달빛 점술사 달이야 🌙' },
+    { face: 'normal', t: '오늘 밤, 너의 연애운을 살짝 엿봐줄게.' },
+    '먼저 너에 대해 알려줄래?'
+  ], askMe);
+}
+
+function askMe() {
+  field('이름 (닉네임도 OK)', 'text', 'nm', '예: 와끼');
+  field('생년월일 (양력)', 'date', 'bd');
+  const n = note();
+  button('별 읽어줘 ✨', () => {
+    const nm = document.getElementById('nm').value.trim();
+    const bd = document.getElementById('bd').value;
+    if (!nm) { n.textContent = '이름을 알려줘!'; return; }
+    if (!validDate(bd)) { n.textContent = '생년월일을 다시 확인해줘 (1920~2025년)'; return; }
+    user = { name: nm, saju: getSaju(bd) };
+    const s = user.saju, e = ELEM[s.elem];
+    say([
+      { face: 'happy', t: `${nm}… 예쁜 이름이다!` },
+      { face: 'think', t: '음… 별을 읽어보는 중…' },
+      { face: 'happy', t: `너는 ${s.year}(${s.yearH})년 ${s.animal}띠, 일주는 ${s.day}(${s.dayH})!` },
+      { face: 'normal', t: `타고난 기운은 ${e.name}. ${e.trait} 타입이야.` },
+      '자, 뭐가 제일 궁금해?'
+    ], menu);
+  });
+}
+
+function menu() {
+  setFace('normal');
+  $text.textContent = `${user.name}, 뭐가 제일 궁금해?`;
+  button('💘 나의 이상형', () => reading('ideal', '이상형'));
+  button('🙈 짝사랑 운', () => reading('crush', '짝사랑'));
+  button('💑 그 사람과 궁합', askPartner);
+  button('💭 연애 고민', () => reading('worry', '연애고민'));
+}
+
+function reading(key, title) {
+  const s = user.saju, e = ELEM[s.elem];
+  const lines = READ[key][s.elem];
+  lastResult = `🌙 달빛 연애사주 — ${user.name}의 ${title}\n일주 ${s.day}(${s.dayH}) · ${e.name}\n\n${lines.join('\n')}\n\n행운 컬러: ${e.color}\n행운 아이템: ${e.item}`;
+  say([
+    { face: 'think', t: `${title}… 어디 보자…` },
+    { face: 'normal', t: lines[0] },
+    lines[1],
+    { face: 'happy', t: lines[2] },
+    `오늘의 행운 컬러는 ${e.color}, 행운 아이템은 ${e.item}!`
+  ], after);
+}
+
+function askPartner() {
+  say([{ face: 'happy', t: '오호~ 궁금한 사람이 있구나? 😏' }, '그 사람 생일을 알려줘!'], () => {
+    field('그 사람 이름', 'text', 'pn', '예: 그 사람');
+    field('그 사람 생년월일 (양력)', 'date', 'pb');
+    const n = note();
+    button('궁합 보기 💑', () => {
+      const pn = document.getElementById('pn').value.trim() || '그 사람';
+      const pb = document.getElementById('pb').value;
+      if (!validDate(pb)) { n.textContent = '생년월일을 다시 확인해줘!'; return; }
+      const p = getSaju(pb);
+      const c = compat(user.saju.elem, p.elem);
+      lastResult = `🌙 달빛 연애사주 — ${user.name} 💑 ${pn}\n${ELEM[user.saju.elem].name} × ${ELEM[p.elem].name}\n궁합 점수: ${c.score}점\n\n${c.lines.join('\n')}`;
+      say([
+        { face: 'think', t: `${pn}의 일주는 ${p.day}(${p.dayH}), ${ELEM[p.elem].name} 기운이네…` },
+        { face: 'normal', t: c.lines[0] },
+        c.lines[1],
+        { face: 'happy', t: c.lines[2] },
+        `둘의 궁합 점수는… ${c.score}점! 💘`
+      ], after);
+    });
+  });
+}
+
+function after() {
+  button('다른 것도 볼래', menu);
+  const cp = button('결과 복사하기 📋', async () => {
+    try { await navigator.clipboard.writeText(lastResult + '\n\n' + location.href); cp.textContent = '복사 완료! ✅'; }
+    catch (e) { cp.textContent = '복사가 안 돼요 😢'; }
+  });
+  button('처음부터', start, 'sub');
+}
+
+start();
+</script>
+</body>
+</html>
