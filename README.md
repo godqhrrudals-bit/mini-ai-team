@@ -10,6 +10,7 @@ A Korean saju (four pillars fortune) site that feels like a dating-sim game.
 - Anime/webtoon-style characters guide the reading
 - Clickable menus: ideal type, crush, compatibility, love worries
 - Goal: a fun, shareable fortune experience that brings in new visitors
+- 👉 **Live demo:** https://godqhrrudals-bit.github.io/mini-ai-team/
 
 ### 2. Mukbang Video Editing Helpers 🎬
 Tools that cut down my editing time for short-form mukbang videos.
